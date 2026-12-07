@@ -713,6 +713,8 @@ html .ph img[data-zoom]:active{opacity:.85}
 
 
 
+
+
 /* ux-kit:start (2026-12-08) */
 /* A / D shortcuts: small keycaps outside 作品 (left) and 關於 (right), desktop with a mouse only */
 .nav a[data-key]{position:relative}
@@ -781,6 +783,17 @@ html .ph img[data-zoom]:active{opacity:.85}
 .ba-tb{left:8px}.ba-ta{right:8px}
 .ba.lo .ba-tb,.ba.hi .ba-ta{opacity:0}
 /* ux-case:end */
+
+/* link icons keep nudging toward where they go while hovered, like the 寄信給我 button (2026-12-08) */
+@keyframes lnkNE{0%,100%{transform:translate(0,0)}50%{transform:translate(2px,-2px)}}
+@keyframes lnkE{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes lnkW{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+@media (hover:hover){
+  .lnk:hover svg{animation:lnkNE .8s cubic-bezier(.45,0,.55,1) infinite}
+  .next:hover .go-r{animation:lnkE .8s cubic-bezier(.45,0,.55,1) infinite}
+  .next:hover .go-l{animation:lnkW .8s cubic-bezier(.45,0,.55,1) infinite}
+}
+@media (prefers-reduced-motion:reduce){.lnk svg,.next svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -801,7 +814,7 @@ html .ph img[data-zoom]:active{opacity:.85}
     <symbol id="i-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-tick" viewBox="0 0 11 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4.2 4 7 10 1"/></symbol>
     <symbol id="i-ar" viewBox="0 0 86 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8H84"/><path d="M77.5 1.5 84 8l-6.5 6.5"/></symbol>
-    <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
     <symbol id="i-big" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h26"/><path d="m22 10 10 10-10 10"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
     <symbol id="i-dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 6 6 4-4 8 8"/><path d="M14 17h7v-7"/></symbol>
@@ -840,7 +853,9 @@ html .ph img[data-zoom]:active{opacity:.85}
     <section id="overview" class="sec" style="gap:32px">
       <h1 class="h1">以兩輪遠距易用性測試驗證四大核心功能，可用性評分（SUS）從 55 提升至 75</h1>
       <div class="rd-row"><span class="rd-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="rdt"></span></span><div class="rd-seg" role="group" aria-label="閱讀模式"><span class="rd-pill" aria-hidden="true"></span><button type="button" data-mode="sum" aria-pressed="false">30 秒看重點</button><button type="button" data-mode="full" aria-pressed="true">完整閱讀</button></div></div>
-      <section class="tldr" aria-label="30 秒看重點"><div class="tl-hero"><span class="tl-k">/* Maze 可用性評分（SUS） */</span><span class="tl-big"><span>55</span><span class="ar">→</span><b data-count data-from="55">75</b><small>+20・D 級 → B 級</small></span><span class="tl-s">兩輪遠距易用性測試，依回饋迭代介面與點餐流程</span></div><div class="tl-g"><div class="tl-c"><span class="tl-l">/* 目標 */</span><p>驗證上篇提出的四大功能，是否真的幫助 Mia 順利點餐。</p></div><div class="tl-c"><span class="tl-l">/* 做法 */</span><p>以 Maze 進行兩輪遠距易用性測試，用 SUS 量化結果，再依可用性問題的嚴重性排序迭代。</p></div><div class="tl-c"><span class="tl-l">/* 結果 */</span><ul><li>Maze SUS 55 → 75（D → B）</li><li>測試者 SUS 60 → 84.5（D → A+）</li><li>點餐流程滿意度 67 → 77</li><li>流程螢幕 36 → 34 頁</li></ul></div><div class="tl-c"><span class="tl-l">/* 學到 */</span><p>研究需要時間，但讓產品與使用者產生共鳴，才是最重要的一步。</p></div></div><button type="button" class="btn ghost tl-more">閱讀完整案例<svg class="dl"><use href="#i-arr"/></svg></button></section>
+      <section class="tldr" aria-label="30 秒看重點"><div class="tl-hero"><span class="tl-k">/* Maze 可用性評分（SUS） */</span><span class="tl-big"><span>55</span><span class="ar">→</span><b data-count data-from="55">75</b><small>+20・D 級 → B 級</small></span><span class="tl-s">兩輪遠距易用性測試，依回饋迭代介面與點餐流程</span></div><div class="tl-g"><div class="tl-c"><span class="tl-l">/* 目標 */</span><p>驗證上篇提出的四大功能，是否真的幫助 Mia 順利點餐。</p></div><div class="tl-c"><span class="tl-l">/* 做法 */</span><p>以 Maze 進行兩輪遠距易用性測試，用 SUS 量化結果，再依可用性問題的嚴重性排序迭代。</p></div><div class="tl-c"><span class="tl-l">/* 結果 */</span><ul><li>Maze SUS 55 → 75（D → B）</li><li>測試者 SUS 60 → 84.5（D → A+）</li><li>點餐流程滿意度 67 → 77</li><li>流程螢幕 36 → 34 頁</li></ul></div><div class="tl-c"><span class="tl-l">/* 學到 */</span><p>研究需要時間，但讓產品與使用者產生共鳴，才是最重要的一步。</p></div></div><button type="button" class="btn ghost tl-more">閱讀完整案例<svg class="dl"><use href="#i-go"/></svg></button></section>
+      
+      
       
       
       
@@ -1116,7 +1131,7 @@ html .ph img[data-zoom]:active{opacity:.85}
         <a class="ib" href="https://www.instagram.com/savewith_liya/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
         <a class="ib" href="https://www.linkedin.com/in/liya-lin-a4681624b/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
       </div>
-      <a class="next" href="../subway-research/" data-int>上一篇：Subway App 研究與設計（上） <svg><use href="#i-arr"/></svg></a>
+      <a class="next" href="../subway-research/" data-int><svg class="go-l"><use href="#i-back"/></svg>上一篇：Subway App 研究與設計（上）</a>
     </section>
   <div class="ft-in">
     <a class="ft-l" href="../" data-int aria-label="回到作品集主頁">
