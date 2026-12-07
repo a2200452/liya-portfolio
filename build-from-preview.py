@@ -21,7 +21,13 @@ def rel(from_dir, to_dir):
     up = '../' if from_dir else ''
     return (up + to_dir + '/') if to_dir else (up or './')
 
+HIDDEN = {  # artifact id -> name: preview-only pages; their project cards are left off the live site
+    'CEJbg5qPzHTgvwmXNzchD8': 'Palup',
+}
+
 def convert(html, here):
+    for aid in HIDDEN:
+        html = re.sub(r'\s*<article class="card pj">(?:(?!</article>).)*?' + aid + r'.*?</article>', '', html, flags=re.S)
     def link(m):
         aid, frag = m.group(1), m.group(2) or ''
         return 'href="%s%s" data-int' % (rel(here, PAGES[aid][1]), frag)
